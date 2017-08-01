@@ -40,12 +40,9 @@ The robots are Ruby files with the robot's configuration and description.
 
 Usually, it is created a robot for the real world and a robot for the simulation.
 
-```
-syskit gen robot live  # create real world simulation
-```
-
-```
-syskit gen robot gazebo  # create real world simulation
+```bash
+syskit gen robot live   # create real world robot
+syskit gen robot gazebo # create simulation robot
 ```
 
 ### Service
