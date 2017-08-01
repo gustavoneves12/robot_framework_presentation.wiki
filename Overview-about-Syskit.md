@@ -21,16 +21,18 @@
   - tasks         # define Roby tasks
 ```
 
-# Bundle Hypothetical example
+Below you have a hypothetical example showing how to create a bundle.
 
-* Creating a bundle
+### Creating a bundle
 
-* Defining a robot
+### Defining a robot
 
-* Service
+### Service
 
-* Device
+### Device
 
-* Composition
+### Composition
 
-* Profile
+### Profile
+
+### Actions
