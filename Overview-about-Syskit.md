@@ -119,7 +119,7 @@ end
 
 ### Devices
 
-A device is a data service that describes components that communication with the external world.
+A device is a data service that describes components that communicate with the external world.
 
 They are created in the folder `models/devices`.
 
