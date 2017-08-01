@@ -14,7 +14,7 @@
 - models          # system robot model
   - actions       # define the robot actions
   - compositions  # binding components
-  - devices       # device that communicate with the external world
+  - devices       # define the devices
   - orogen        # extension for orogen component
   - profiles      # define robot jobs and set the compositions parameters
   - services      # represents an interface for a type
@@ -99,11 +99,15 @@ Below there is a hypothetical example of service.
 
 The services are created in the folder `models/services`.
 
+The command below is used to create services.
+
 ```bash
-mkidr models/services           # create the services folder
-touch models/services/image.rb  # image service
+syskit gen srv image
 ```
-The source code.
+
+The services files will be created as `models/services/image.rb`
+
+A service source code example is shown below.
 
 ```ruby
 module SimpleAuv
@@ -116,6 +120,14 @@ end
 ```
 
 ### Devices
+
+The devices describe components that communication with the external world.
+
+They are created in the folder `models/devices`.
+
+```bash
+
+```
 
 ### Compositions
 
