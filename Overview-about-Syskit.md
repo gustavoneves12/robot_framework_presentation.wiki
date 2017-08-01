@@ -45,6 +45,22 @@ syskit gen robot live   # create real world robot
 syskit gen robot gazebo # create simulation robot
 ```
 
+In the `Robot.requires` block it is defined the orogen components used by the robot.
+
+This is the **live** robot definition
+```ruby
+Robot.requires do
+
+end
+```
+
+This is the **gazebo** robot definition
+```ruby
+Robot.requires do
+
+end
+```
+
 ### Service
 
 ### Device
