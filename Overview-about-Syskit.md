@@ -50,10 +50,16 @@ In the `Robot.requires` block it is defined the orogen components used by the ro
 This is the **live** robot definition
 ```ruby
 Robot.requires do
+    # real camera component
     Syskit.conf.use_deployment 'camera_aravis::Task' => 'camera_front'
+    # real sonar component
     Syskit.conf.use_deployment 'sonar_gemini_sdk::Task' => 'sonar'
+    # real component 
     Syskit.conf.use_deployment 'thruster_enitech::Task' => 'thrusters'
-    Syskit.conf.use_deployment 'control::PIDControl' => 'world2thruster'
+    # cascade control
+    Syskit.conf.use_deployment 'control::PIDControl' => 'world2velocity'
+    Syskit.conf.use_deployment 'control::PIDControl' => 'velocity2effort'
+    Syskit.conf.use_deployment 'control::PIDControl' => 'effort2thruster'
 end
 ```
 
@@ -63,7 +69,10 @@ Robot.requires do
     Syskit.conf.use_deployment 'simulation::Camera' => 'camera_front'
     Syskit.conf.use_deployment 'simulation::ImagingSonar' => 'sonar'
     Syskit.conf.use_deployment 'simulation::Thrusters' => 'thrusters'
-    Syskit.conf.use_deployment 'control::PIDControl' => 'world2thruster'
+    # cascade control
+    Syskit.conf.use_deployment 'control::PIDControl' => 'world2velocity'
+    Syskit.conf.use_deployment 'control::PIDControl' => 'velocity2effort'
+    Syskit.conf.use_deployment 'control::PIDControl' => 'effort2thruster'
 end
 ```
 
