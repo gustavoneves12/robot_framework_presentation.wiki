@@ -54,7 +54,7 @@ Robot.requires do
     Syskit.conf.use_deployment 'camera_aravis::Task' => 'camera_front'
     # real sonar component
     Syskit.conf.use_deployment 'sonar_gemini_sdk::Task' => 'sonar'
-    # real component 
+    # real component
     Syskit.conf.use_deployment 'thruster_enitech::Task' => 'thrusters'
     # cascade control
     Syskit.conf.use_deployment 'control::PIDControl' => 'world2velocity'
@@ -66,8 +66,11 @@ end
 This is the **gazebo** robot definition
 ```ruby
 Robot.requires do
+    # simulated camera
     Syskit.conf.use_deployment 'simulation::Camera' => 'camera_front'
+    # simulated image sonar
     Syskit.conf.use_deployment 'simulation::ImagingSonar' => 'sonar'
+    # simulated thrusters
     Syskit.conf.use_deployment 'simulation::Thrusters' => 'thrusters'
     # cascade control
     Syskit.conf.use_deployment 'control::PIDControl' => 'world2velocity'
