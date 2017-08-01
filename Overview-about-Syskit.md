@@ -95,7 +95,7 @@ end
 
 The service allows using different components with the same type in the same **Composition**. 
 
-```
+```ruby
 module SimpleAuv
     module Services
         data_service_type 'Image' do
