@@ -20,3 +20,17 @@
   - services      # represents an interface for a type
   - tasks         # define Roby tasks
 ```
+
+# Bundle Hypothetical example
+
+* Creating a bundle
+
+* Defining a robot
+
+* Service
+
+* Device
+
+* Composition
+
+* Profile
