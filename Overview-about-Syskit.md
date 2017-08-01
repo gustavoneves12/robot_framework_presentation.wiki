@@ -25,6 +25,15 @@ Below you have a hypothetical example showing how to create a bundle.
 
 ### Creating a bundle
 
+To create the bundle folder structure could be created by means of the following instructions:
+
+```base
+cd bundles/        # go to the bundles folder
+mkdir simple_auv   # create the simple_auv bundle
+cd simple_auv      # navigate to simple_auv folder
+syskit init simple_auv
+```
+
 ### Defining a robot
 
 ### Service
