@@ -221,5 +221,3 @@ module SimpleAuv
     end
 end
 ```
-
-### Actions
