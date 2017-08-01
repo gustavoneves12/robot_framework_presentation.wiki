@@ -93,7 +93,7 @@ end
 
 ### Services
 
-The service allows using different components with the same type in the same **Composition**. 
+The data service allows using different components with the same type in the same **Composition**. 
 
 Below there is a hypothetical example of service.
 
@@ -121,7 +121,7 @@ end
 
 ### Devices
 
-The devices describe components that communication with the external world.
+A device is a data service that describes components that communication with the external world.
 
 They are created in the folder `models/devices`.
 
