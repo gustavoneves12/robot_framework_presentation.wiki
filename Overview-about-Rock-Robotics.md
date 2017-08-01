@@ -25,6 +25,7 @@ Example:
 Hypothetical example:
 ```ruby
 require 'orocos'
+
 include Orocos
 Orocos.initialize
 
