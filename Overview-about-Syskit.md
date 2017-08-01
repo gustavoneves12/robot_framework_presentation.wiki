@@ -18,6 +18,5 @@
   - orogen        # extension for orogen component
   - profiles      # define robot jobs and set the compositions parameters
   - services      # represents an interface for a type
-  - tasks
-+ tests
+  - tasks         # define Roby tasks
 ```
