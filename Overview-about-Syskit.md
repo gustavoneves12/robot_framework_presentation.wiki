@@ -162,6 +162,64 @@ end
 
 ### Compositions
 
+The composition is used to binding the components.
+
+The command below is used to create a composition file.
+
+```ruby
+module SimpleAuv
+   module Compositions
+      class ObstacleDetection < Syskit::Composition
+         add SimpleAuv::Services::Image, as: 'camera'
+         add SimpleAuv::Services::Sonar, as: 'sonar'
+         add OroGen::VisualObstacleDetection::Task, as: 'visual_obstacle_detection'
+         add OroGen::AcousticObstacleDetection::Task, as: 'acoustic_obstacle_detection'
+
+         # connect the sonar output to acoustic obstacle detection component
+         sonar_child.connect_to acoustic_obstacle_detection_child
+         # connect the camera output to visual obstacle detection component
+         camera_child.connect_to visual_obstacle_detection_child
+      end
+   end
+end
+```
+
 ### Profiles
+
+The profiles is used to define the jobs of the system.
+
+```ruby
+module SimpleAuv
+    module Profiles
+        # the gazebo profile
+        module Gazebo
+            robot do
+                # simulated thrusters device definition
+               device SimpleAuv::Devices::Simulation::Thrusters, as: 'thrusters'
+
+                # simulated sonar device definition
+               device SimpleAuv::Devices::Simulation::Sonar, as: 'sonar'
+
+                # simulated sonar device definition
+               device SimpleAuv::Devices::Simulation::Camera, as: 'camera'
+
+            end
+
+            # obstacle detection
+            define 'obstacle_detection', SimpleAuv::Compositions::ObstacleDetection.
+                use('sonar' => sonar_dev,
+                    'camera' => camera_dev)
+
+            # pose estimation
+            define 'pose_estimation', SimpleAuv::Compositions::PoseEstimation
+
+            # move to a specific pose
+            define 'move_to_pose', SimpleAuv::Compositions::MoveToPose.
+                use('pose_feedback' => pose_estimate_def,
+                    'thrusters' => thrusters_dev)
+        end
+    end
+end
+```
 
 ### Actions
