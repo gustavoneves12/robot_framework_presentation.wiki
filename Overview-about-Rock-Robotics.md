@@ -58,5 +58,5 @@ Orocos.run 'remote_control::Task' => 'remote_control'
 end
 ```
 
-More information about the Rock framework:
+More information about the Rock framework:  
 http://rock-robotics.org/master/documentation/index.html
