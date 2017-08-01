@@ -95,6 +95,17 @@ end
 
 The service allows using different components with the same type in the same **Composition**. 
 
+Below there is a hypothetical example of service.
+
+The services are created in the folder `models/services`.
+
+```bash
+mkidr -p models/services
+touch models/services/image.rb
+```
+
+The source code.
+
 ```ruby
 module SimpleAuv
     module Services
