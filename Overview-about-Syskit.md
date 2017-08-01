@@ -60,6 +60,10 @@ Robot.requires do
     Syskit.conf.use_deployment 'control::PIDControl' => 'world2velocity'
     Syskit.conf.use_deployment 'control::PIDControl' => 'velocity2effort'
     Syskit.conf.use_deployment 'control::PIDControl' => 'effort2thruster'
+    # acoustic obstacle detection
+    Syskit.conf.use_deployment 'perception::AcousticObstacleDetection' => 'acoustic_obstacle_detection'
+    # visual obstacle detection
+    Syskit.conf.use_deployment 'perception::VisualObstacleDetection' => 'visual_obstacle_detection'
 end
 ```
 
@@ -76,15 +80,19 @@ Robot.requires do
     Syskit.conf.use_deployment 'control::PIDControl' => 'world2velocity'
     Syskit.conf.use_deployment 'control::PIDControl' => 'velocity2effort'
     Syskit.conf.use_deployment 'control::PIDControl' => 'effort2thruster'
+    # acoustic obstacle detection
+    Syskit.conf.use_deployment 'perception::AcousticObstacleDetection' => 'acoustic_obstacle_detection'
+    # visual obstacle detection
+    Syskit.conf.use_deployment 'perception::VisualObstacleDetection' => 'visual_obstacle_detection'
 end
 ```
 
-### Service
+### Services
 
-### Device
+### Devices
 
-### Composition
+### Compositions
 
-### Profile
+### Profiles
 
 ### Actions
