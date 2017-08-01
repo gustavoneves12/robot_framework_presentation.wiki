@@ -100,8 +100,8 @@ Below there is a hypothetical example of service.
 The services are created in the folder `models/services`.
 
 ```bash
-mkidr models/services           # create the services folder if it does not exists
-touch models/services/image.rb  
+mkidr models/services           # create the services folder
+touch models/services/image.rb  # image service
 ```
 The source code.
 
