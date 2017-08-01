@@ -61,9 +61,11 @@ Robot.requires do
     Syskit.conf.use_deployment 'control::PIDControl' => 'velocity2effort'
     Syskit.conf.use_deployment 'control::PIDControl' => 'effort2thruster'
     # acoustic obstacle detection
-    Syskit.conf.use_deployment 'perception::AcousticObstacleDetection' => 'acoustic_obstacle_detection'
+    Syskit.conf.use_deployment 'perception::AcousticObstacleDetection'
+        => 'acoustic_obstacle_detection'
     # visual obstacle detection
-    Syskit.conf.use_deployment 'perception::VisualObstacleDetection' => 'visual_obstacle_detection'
+    Syskit.conf.use_deployment 'perception::VisualObstacleDetection'
+        => 'visual_obstacle_detection'
 end
 ```
 
