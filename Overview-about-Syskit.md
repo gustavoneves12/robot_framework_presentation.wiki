@@ -93,8 +93,6 @@ end
 
 ### Services
 
-The services work like an interface.
-
 The service allows using different components with the same type in the same **Composition**. 
 
 ```
