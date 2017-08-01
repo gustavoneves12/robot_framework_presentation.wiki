@@ -57,9 +57,9 @@ Robot.requires do
     # real component
     Syskit.conf.use_deployment 'thruster_enitech::Task' => 'thrusters'
     # cascade control
-    Syskit.conf.use_deployment 'control::PIDControl' => 'world2velocity'
-    Syskit.conf.use_deployment 'control::PIDControl' => 'velocity2effort'
-    Syskit.conf.use_deployment 'control::PIDControl' => 'effort2thruster'
+    Syskit.conf.use_deployment 'auv_control::PIDControl' => 'world2velocity'
+    Syskit.conf.use_deployment 'auv_control::PIDControl' => 'velocity2effort'
+    Syskit.conf.use_deployment 'auv_control::PIDControl' => 'effort2thruster'
     # acoustic obstacle detection
     Syskit.conf.use_deployment 'perception::AcousticObstacleDetection'
         => 'acoustic_obstacle_detection'
@@ -73,20 +73,20 @@ This is the **gazebo** robot definition
 ```ruby
 Robot.requires do
     # simulated camera
-    Syskit.conf.use_deployment 'simulation::Camera' => 'camera_front'
+    Syskit.conf.use_deployment 'simulated_camera::Task' => 'camera_front'
     # simulated image sonar
-    Syskit.conf.use_deployment 'simulation::ImagingSonar' => 'sonar'
+    Syskit.conf.use_deployment 'simulated_sonar::Task' => 'sonar'
     # simulated thrusters
-    Syskit.conf.use_deployment 'simulation::Thrusters' => 'thrusters'
+    Syskit.conf.use_deployment 'simulated_thrusters::Task' => 'thrusters'
     # cascade control
-    Syskit.conf.use_deployment 'control::PIDControl' => 'world2velocity'
-    Syskit.conf.use_deployment 'control::PIDControl' => 'velocity2effort'
-    Syskit.conf.use_deployment 'control::PIDControl' => 'effort2thruster'
+    Syskit.conf.use_deployment 'auv_control::PIDControl' => 'world2velocity'
+    Syskit.conf.use_deployment 'auv_control::PIDControl' => 'velocity2effort'
+    Syskit.conf.use_deployment 'auv_control::PIDControl' => 'effort2thruster'
     # acoustic obstacle detection
-    Syskit.conf.use_deployment 'perception::AcousticObstacleDetection'
+    Syskit.conf.use_deployment 'acoutic_obstacle_detection::Task'
         => 'acoustic_obstacle_detection'
     # visual obstacle detection
-    Syskit.conf.use_deployment 'perception::VisualObstacleDetection'
+    Syskit.conf.use_deployment 'visual_obstacle_detection::Task'
         => 'visual_obstacle_detection''
 end
 ```
@@ -94,8 +94,6 @@ end
 ### Services
 
 The data service allows using different components with the same type in the same **Composition**. 
-
-Below there is a hypothetical example of service.
 
 The services are created in the folder `models/services`.
 
@@ -125,13 +123,40 @@ A device is a data service that describes components that communication with the
 
 They are created in the folder `models/devices`.
 
+The command below creates the device file:
+
+```bash
+syskit gen dev simulation/camera
+```
+
+The code below is a device for the simulated camera.
+
 ```ruby
 module SimpleAuv
-    module Simulation
-        device_type 'Camera' do
-            provides SimpleAuv::Services::Image
+    module Device
+        module Simulation
+            device_type 'Camera' do
+                provides SimpleAuv::Services::Image
+            end
         end
     end
+end
+```
+
+After the orogen component should be declared as a driver for this device.
+
+The orogen task context should be created. The task can created using the following command:
+
+```bash
+# create simulated camera task context
+syskit gen orogen simulated_camera
+```
+
+Below the orogen component is declared as a driver for the device `Simulation::Camera`.
+
+```ruby
+class OroGen::SimulatedCamera::Task
+    driver_for SimpleAuv::Devices::Simulation::Camera, as: 'camera'
 end
 ```
 
