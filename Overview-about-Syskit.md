@@ -93,6 +93,21 @@ end
 
 ### Services
 
+The services work like an interface.
+
+The service allows using different components with the same type in the same **Composition**. 
+
+```
+module SimpleAuv
+    module Services
+        data_service_type 'Image' do
+            output_port 'image', '/base/samples/frame/Frame'
+        end
+    end
+end
+
+```
+
 ### Devices
 
 ### Compositions
