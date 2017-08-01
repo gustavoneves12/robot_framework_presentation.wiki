@@ -14,10 +14,10 @@
 - models          # system robot model
   - actions       # define the robot actions
   - compositions  # binding components
-  - devices       # define a device for a component which comunicate with the external world
-  - orogen
-  - profiles
-  - services
+  - devices       # define a device for a component which communicate with the external world
+  - orogen        # extension for orogen component
+  - profiles      # define robot jobs and set the compositions parameters
+  - services      # represents an interface for a type
   - tasks
 - tests
   - actions
