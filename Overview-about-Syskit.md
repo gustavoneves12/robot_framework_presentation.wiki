@@ -125,8 +125,14 @@ The devices describe components that communication with the external world.
 
 They are created in the folder `models/devices`.
 
-```bash
-
+```ruby
+module SimpleAuv
+    module Simulation
+        device_type 'Camera' do
+            provides SimpleAuv::Services::Image
+        end
+    end
+end
 ```
 
 ### Compositions
