@@ -19,12 +19,5 @@
   - profiles      # define robot jobs and set the compositions parameters
   - services      # represents an interface for a type
   - tasks
-- tests
-  - actions
-  - compositions
-  - devices
-  - orogen
-  - profiles
-  - services
-  - tasks
++ tests
 ```
