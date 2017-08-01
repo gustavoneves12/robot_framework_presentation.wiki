@@ -25,7 +25,7 @@ Below you have a hypothetical example showing how to create a bundle.
 
 ### Creating a bundle
 
-To create the bundle folder structure could be created by means of the following instructions:
+The bundle folder structure is created using the following instructions:
 
 ```base
 cd bundles/             # go to the bundles folder
