@@ -4,4 +4,27 @@
 * Plan, execute and monitor the robot actions
 * Allow a high-level integration of the robot components
 * The Robot design and integration is defined as a **bundles**
-* **Bundles** is a collection of Syskit models
+* **Bundles** are collection of Syskit models and are placed in the folder `bundles/`
+* **Bundles** have the following folder structure
+
+``` bash
+- config          # configuration folder
+  - orogen        # store the orogen components configurations
+  - robots        # store the robot configurations
+- models          # system robot model
+  - actions       # define the robot actions
+  - compositions  # binding components
+  - devices       # define a device for a component which comunicate with the external world
+  - orogen
+  - profiles
+  - services
+  - tasks
+- tests
+  - actions
+  - compositions
+  - devices
+  - orogen
+  - profiles
+  - services
+  - tasks
+```
