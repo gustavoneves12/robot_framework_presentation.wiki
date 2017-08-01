@@ -103,7 +103,6 @@ module SimpleAuv
         end
     end
 end
-
 ```
 
 ### Devices
