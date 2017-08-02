@@ -248,9 +248,9 @@ The actions is another way to connect and manage the events between the composit
                    obstacle_detection.detected_obstacle_event, # monitored event
                    hover # the new event
 
-        # forward to success
+        # forward to success event
         forward move_to_pose, # current state 
                 move_to_pose.success_event, # monitored event 
-                success_event # forward to this event
+                success_event # the event that will be forwarded
     end
 ```
