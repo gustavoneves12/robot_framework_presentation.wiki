@@ -230,12 +230,27 @@ The actions is another way to connect and manage the events between the composit
     describe('navigate_move_to_pose_and_wait').
         required_arg('setpoint', 'the desire setpoint')
     action_state_machine 'pipeline_following_and_hover' do
+        # move the vehicle to desired pose
         move_to_pose = state move_to_pose_def.with_arguments(setpoint: setpoint)
+        # check the obstacle 
         obstacle_detection = state obstacle_detection_def 
+        # hover the vehicle in the current vehicle position
         hover = state hover_def
 
+        # make the obstacle_detection a dependency of move_to_pose
+        move_to_pose.depends_on obstacle_detecton
+
+        # set the first state
         start move_to_pose
-        transition move_to_pose, obstacle_detection.detected_obstacle_event, hover
-        forward move_to_pose, move_to_pose.success_event, success_event
+
+        # configure the transition between the state
+        transition move_to_pose, # current state
+                   obstacle_detection.detected_obstacle_event, # monitored event
+                   hover # the new event
+
+        # forward to success
+        forward move_to_pose, # current state 
+                move_to_pose.success_event, # monitored event 
+                success_event # forward to this event
     end
 ```
