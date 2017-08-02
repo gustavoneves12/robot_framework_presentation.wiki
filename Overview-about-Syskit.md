@@ -221,3 +221,21 @@ module SimpleAuv
     end
 end
 ```
+
+### Actions
+
+The actions is another way to connect and manage the events between the compositions.
+
+```ruby
+    describe('navigate_move_to_pose_and_wait').
+        required_arg('setpoint', 'the desire setpoint')
+    action_state_machine 'pipeline_following_and_hover' do
+        move_to_pose = state move_to_pose_def.with_arguments(setpoint: setpoint)
+        obstacle_detection = state obstacle_detection_def 
+        hover = state hover_def
+
+        start move_to_pose
+        transition move_to_pose, obstacle_detection.detected_obstacle_event, hover
+        forward move_to_pose, move_to_pose.success_event, success_event
+    end
+```
